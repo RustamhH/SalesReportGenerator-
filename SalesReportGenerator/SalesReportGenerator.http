@@ -1,0 +1,26 @@
+@host = http://localhost:5272
+
+### All transactions
+GET {{host}}/api/reports/transactions
+Accept: application/json
+
+### Monthly sales (chart-ready)
+GET {{host}}/api/reports/monthly
+
+### By product
+GET {{host}}/api/reports/by-product
+
+### By region
+GET {{host}}/api/reports/by-region
+
+### Generic group with filter
+GET {{host}}/api/reports/group/month?from=2025-01-01&to=2025-12-31&region=North
+
+### Filter monthly by product + date range
+GET {{host}}/api/reports/monthly?product=Laptop&from=2025-01-01&to=2025-06-30
+
+### Compare current vs previous period
+GET {{host}}/api/reports/compare?from=2025-01-01&to=2025-06-30&groupBy=month
+
+### Excel export
+GET {{host}}/api/reports/export/excel?groupBy=month
